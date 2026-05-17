@@ -1,0 +1,14 @@
+import path from 'path'
+import { createAddActions, withTemplates } from 'plop-kit'
+import type { ActionType } from 'node-plop'
+
+const T = withTemplates(__dirname)
+
+export function get{{pascalCase name}}Actions(data: Record<string, unknown>): ActionType[] {
+  // TODO: replace with the real destination path
+  const destDir = path.join(process.cwd(), 'src', String(data.name ?? ''))
+
+  return createAddActions([
+    { dest: path.join(destDir, `${String(data.name)}.ts`), template: T('{{firstTemplate}}.hbs'), data },
+  ])
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@corrbo/plop-kit",
+  "version": "1.0.0",
+  "description": "A structured plop framework — defineCommand, auto-discovery, dry-run, meta generators",
+  "license": "MIT",
+  "author": "Alzhan",
+  "homepage": "https://github.com/alzhab/plop-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "plop",
+    "generator",
+    "scaffolding",
+    "cli",
+    "codegen",
+    "typescript"
+  ],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./plopfile": {
+      "default": "./plopfile.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "plopfile.js",
+    "src/",
+    "meta/"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "plop": ">=4.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "node-plop": "^0.32.0",
+    "vitest": "^2.1.9"
+  }
+}

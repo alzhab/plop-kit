@@ -1,0 +1,16 @@
+const path = require('path')
+const { createAddActions, withTemplates } = require('plop-kit')
+
+const T = withTemplates(__dirname)
+
+function get{{pascalCase name}}Actions({ name }) {
+  // TODO: define the output directory for generated files
+  // process.cwd() is the project root (where you run npm run gen)
+  const destDir = path.join(process.cwd(), 'src', name)
+
+  return createAddActions([
+    { dest: path.join(destDir, `${name}.ts`), template: T('{{firstTemplate}}.hbs'), data: { name } },
+  ])
+}
+
+module.exports = { get{{pascalCase name}}Actions }

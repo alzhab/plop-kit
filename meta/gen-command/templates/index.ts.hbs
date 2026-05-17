@@ -1,0 +1,12 @@
+import { defineCommand } from 'plop-kit'
+import type { NodePlopAPI } from 'node-plop'
+import { get{{pascalCase name}}Actions } from './actions'
+import { {{camelCase name}}Prompts } from './prompts'
+
+export = (plop: NodePlopAPI) => defineCommand(plop, {
+  name: '{{name}}',
+  category: '{{category}}',
+  description: '{{description}}',
+  prompts: {{camelCase name}}Prompts,
+  actions: get{{pascalCase name}}Actions,
+})

@@ -1,0 +1,9 @@
+const path = require('path')
+
+module.exports = {
+  commandsPath: path.join(__dirname, '{{cliPath}}/commands'),
+  configsPath:  path.join(__dirname, '{{cliPath}}'),
+  rootPath:     __dirname,
+  nodePath:     '{{nodePath}}',
+  anchorScript: 'gen:meta',
+}

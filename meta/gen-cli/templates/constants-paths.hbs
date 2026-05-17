@@ -1,0 +1,8 @@
+import path from 'path'
+
+// Points to the project root. Adjust the number of '..' if your CLI folder is at a different depth.
+const root = path.join(__dirname, '{{rootRelPath}}')
+
+// Add path helpers for each domain in your project, for example:
+// export const myModule = (name: string) => path.join(root, 'src/my-module', name)
+export { root }

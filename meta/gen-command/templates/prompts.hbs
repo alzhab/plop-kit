@@ -1,0 +1,31 @@
+const {{camelCase name}}Prompts = async inquirer => {
+  const { name } = await inquirer.prompt([
+    // type: 'input' | 'list' | 'confirm' | 'checkbox'
+    {
+      type: 'input',
+      name: 'name',
+      message: 'Name:',
+      validate: input => input.trim() !== '' || 'Name is required',
+    },
+  ])
+
+  // const { option } = await inquirer.prompt([
+  //   {
+  //     type: 'list',
+  //     name: 'option',
+  //     message: 'Choose option:',
+  //     choices: ['a', 'b', 'c'],
+  //   },
+  //   {
+  //     type: 'confirm',
+  //     name: 'withExtra',
+  //     message: 'Include extra?',
+  //     default: false,
+  //   },
+  // ])
+
+  // returned object is passed as `data` to actions
+  return { name }
+}
+
+module.exports = { {{camelCase name}}Prompts }

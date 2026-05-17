@@ -1,0 +1,31 @@
+import fs from 'fs'
+import path from 'path'
+import { configure, registerHelpers } from 'plop-kit'
+import type { NodePlopAPI } from 'node-plop'
+
+interface CategoryPlopfile {
+  key: string
+  label: string
+  register: (plop: NodePlopAPI) => void
+}
+
+export = function (plop: NodePlopAPI) {
+  const commandsDir = path.join(__dirname, 'commands')
+  const categories: Record<string, string> = {}
+  const plopfiles: CategoryPlopfile[] = []
+
+  for (const entry of fs.readdirSync(commandsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const plopfilePath = path.join(commandsDir, entry.name, 'plopfile.ts')
+    if (!fs.existsSync(plopfilePath)) continue
+    const mod = require(plopfilePath) as Partial<CategoryPlopfile>
+    if (mod.key && mod.label && mod.register) {
+      categories[mod.key] = mod.label
+      plopfiles.push(mod as CategoryPlopfile)
+    }
+  }
+
+  configure(plop, categories)
+  registerHelpers(plop)
+  for (const plopfile of plopfiles) plopfile.register(plop)
+}

@@ -1,0 +1,11 @@
+const { defineCommand } = require('plop-kit')
+const { get{{pascalCase name}}Actions } = require('./actions')
+const { {{camelCase name}}Prompts } = require('./prompts')
+
+module.exports = plop => defineCommand(plop, {
+  name: '{{name}}',
+  category: '{{category}}',
+  description: '{{description}}',
+  prompts: {{camelCase name}}Prompts,
+  actions: get{{pascalCase name}}Actions,
+})
